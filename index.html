@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza House - Fresh & Delicious</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ----------------- GLOBAL ----------------- */
+*{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body{background:#fff; color:#333; transition: background 0.3s, color 0.3s;}
+h1,h2,h3{font-weight:700;}
+a{text-decoration:none; color:inherit;}
+
+/* ----------------- HEADER ----------------- */
+.top-header{position:sticky; top:0; z-index:1000; display:flex; justify-content:space-between; align-items:center; padding:15px 50px; background:linear-gradient(90deg,#ff3c00,#ff7a00); color:#fff; transition:0.3s;}
+.logo-area{display:flex; align-items:center; gap:15px;}
+.logo-area img{width:60px;}
+.nav a{margin:0 15px; font-weight:500; transition:0.3s;}
+.nav a:hover{opacity:0.8;}
+#dark-toggle{margin-left:20px; padding:6px 12px; border:none; border-radius:6px; cursor:pointer; background:#fff; color:#ff3c00; font-weight:600; transition:0.3s;}
+#dark-toggle:hover{opacity:0.85;}
+
+/* ----------------- HERO ----------------- */
+.banner-section{position:relative; width:100%; height:450px; overflow:hidden; border-radius:8px;}
+.banner-section img{width:100%; height:450px; object-fit:cover; position:absolute; top:0; left:0; opacity:0; transition:opacity 1s;}
+.banner-section img.active{opacity:1;}
+.banner-text{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; text-align:center; background:rgba(0,0,0,0.35); padding:25px 50px; border-radius:12px;}
+.banner-text h1{font-size:48px; margin-bottom:15px;}
+.banner-text p{font-size:20px; margin-bottom:20px;}
+.banner-text button{padding:14px 28px; font-size:18px; background:#ff7a00; color:#fff; border:none; border-radius:6px; cursor:pointer; transition:0.3s;}
+.banner-text button:hover{background:#ff3c00;}
+
+/* ----------------- PRODUCT GRID ----------------- */
+.product-section{padding:80px 50px; text-align:center;}
+.product-section h2{margin-bottom:40px;}
+.product-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px;}
+.card{background:#fff; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); padding:20px; transition: transform 0.3s, box-shadow 0.3s;}
+.card:hover{transform:translateY(-8px); box-shadow:0 12px 25px rgba(0,0,0,0.25);}
+.card img{width:100%; height:180px; object-fit:cover; border-radius:10px;}
+.card h3{margin:15px 0 10px;}
+.card span{font-weight:700; color:#ff3c00; font-size:18px; display:block; margin-top:10px;}
+.card button{margin-top:15px; padding:10px 20px; background:#ff3c00; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition:0.3s;}
+.card button:hover{background:#e63300;}
+
+/* ----------------- ORDER ----------------- */
+.order-section{padding:80px 50px; background:#fff7f3;}
+.order-box{max-width:500px; margin:auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.order-box img{width:100%; border-radius:10px; margin-bottom:20px;}
+.order-box select,input{width:100%; padding:12px; margin-top:10px; border:1px solid #ddd; border-radius:6px; font-size:16px;}
+.order-box button{margin-top:20px; padding:14px; width:100%; background:#ff3c00; color:#fff; border:none; font-size:17px; border-radius:6px; cursor:pointer; transition:0.3s;}
+.order-box button:hover{background:#e63300;}
+
+/* ----------------- CART & PAYMENT ----------------- */
+#cart,#payment{padding:80px 50px; text-align:center;}
+#cart-items div,#payment div{margin-bottom:15px; display:flex; justify-content:space-between; align-items:center; padding:12px; background:#fff; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+#cart button,#payment button{cursor:pointer; padding:8px 15px; background:#ff3c00; color:#fff; border:none; border-radius:6px; font-weight:600;}
+#cart button:hover,#payment button:hover{background:#e63300;}
+
+/* ----------------- ABOUT & CONTACT ----------------- */
+.about,.contact{padding:80px 50px; text-align:center;}
+.about p,.contact p{margin-top:20px; font-size:18px; line-height:1.6;}
+
+/* WhatsApp Floating */
+.wa-float{position:fixed; bottom:25px; right:25px; width:70px; height:70px; background:#25D366; border-radius:50%; display:flex; justify-content:center; align-items:center; z-index:9999; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.3); transition:0.3s; animation:pop 0.5s ease;}
+.wa-float img{width:38px;}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes pop{0%{transform:scale(0); opacity:0;} 100%{transform:scale(1); opacity:1;}}
+
+/* ----------------- FOOTER ----------------- */
+footer{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); background:#333; color:#fff; padding:50px 50px; gap:25px; text-align:center;}
+footer h3{margin-bottom:15px;}
+
+/* ----------------- DARK MODE ----------------- */
+.dark-mode{background:#121212; color:#eee;}
+.dark-mode .card,.dark-mode footer,.dark-mode .order-box,#cart-items div{background:#1e1e1e; color:#eee;}
+.dark-mode .banner-text{background:rgba(0,0,0,0.5);}
+.dark-mode #dark-toggle{background:#333; color:#ff7a00;}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media(max-width:768px){
+    .top-header{flex-direction:column; padding:15px 20px;}
+    .nav{margin-top:15px;}
+    .banner-text h1{font-size:32px;}
+    .banner-text p{font-size:16px;}
+}
+@media(max-width:480px){
+    .banner-section{height:300px;}
+    .banner-section img{height:300px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="top-header">
+    <div class="logo-area">
+        <img src="https://img.freepik.com/free-vector/chef-with-delicious-pizza-logo_779267-3245.jpg" alt="Logo">
+        <h1>Pizza House</h1>
+    </div>
+    <nav class="nav">
+        <a href="#menu">Menu</a>
+        <a href="#deals">Deals</a>
+        <a href="#order">Order</a>
+        <a href="#cart">Cart</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button id="dark-toggle">🌙</button>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="banner-section">
+    <img src="https://images.unsplash.com/photo-1562723856-7e22677cc69c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="banner active">
+    <img src="https://media.istockphoto.com/id/1442417585/photo/person-getting-a-piece-of-cheesy-pepperoni-pizza.webp?s=2048x2048&w=is&k=20&c=5qfqYi5DEhhVjJ-DIYB4MxUq31EmkvyEnNgNLm5LVpY=" class="banner">
+    <img src="https://cdn.pixabay.com/photo/2016/04/21/22/50/pizza-1344720_640.jpg" class="banner">
+    <div class="banner-text">
+        <h1>Delicious Pizza, Delivered Fast!</h1>
+        <p>Fresh Ingredients | Crispy Crust | Rich Cheese</p>
+        <button onclick="window.location.href='#order'">Order Now</button>
+    </div>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="product-section">
+    <h2>Our Menu</h2>
+    <div class="product-grid">
+        <div class="card" data-name="Margherita" data-price="1800">
+            <img src="https://i.imgur.com/bYVxZJk.jpeg" alt="">
+            <h3>Margherita</h3>
+            <p>Fresh basil with cheese</p>
+            <span>PKR 1800</span>
+            <button onclick="addToCart('Margherita',1800)">Add to Cart</button>
+        </div>
+        <div class="card" data-name="Pepperoni" data-price="2200">
+            <img src="https://i.imgur.com/fYgYVvL.jpeg" alt="">
+            <h3>Pepperoni</h3>
+            <p>Loaded with spicy pepperoni</p>
+            <span>PKR 2200</span>
+            <button onclick="addToCart('Pepperoni',2200)">Add to Cart</button>
+        </div>
+        <div class="card" data-name="Veggie Delight" data-price="2000">
+            <img src="https://i.imgur.com/P8VqXnF.jpeg" alt="">
+            <h3>Veggie Delight</h3>
+            <p>Fresh vegetables & cheese</p>
+            <span>PKR 2000</span>
+            <button onclick="addToCart('Veggie Delight',2000)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- Deals -->
+<section id="deals" class="product-section">
+    <h2>Special Deals</h2>
+    <div class="product-grid">
+        <div class="card" data-name="Buy 1 Get 1" data-price="3000">
+            <img src="https://i.imgur.com/bYVxZJk.jpeg" alt="">
+            <h3>Buy 1 Get 1</h3>
+            <p>On medium pizzas</p>
+            <span>PKR 3000</span>
+            <button onclick="addToCart('Buy 1 Get 1',3000)">Add to Cart</button>
+        </div>
+        <div class="card" data-name="Family Combo" data-price="5500">
+            <img src="https://i.imgur.com/fYgYVvL.jpeg" alt="">
+            <h3>Family Combo</h3>
+            <p>2 Large pizzas + Drinks</p>
+            <span>PKR 5500</span>
+            <button onclick="addToCart('Family Combo',5500)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- Order -->
+<section id="order" class="order-section">
+    <h2>Customize Your Pizza</h2>
+    <div class="order-box">
+        <img src="https://i.imgur.com/bYVxZJk.jpeg" alt="Pizza">
+        <label>Choose Size:</label>
+        <select id="size" onchange="calcOrder()">
+            <option value="1800">Small - PKR 1800</option>
+            <option value="2200">Medium - PKR 2200</option>
+            <option value="2500">Large - PKR 2500</option>
+        </select>
+        <label>Quantity:</label>
+        <input type="number" id="qty" value="1" min="1" onchange="calcOrder()">
+        <h3>Total: PKR <span id="order-total">1800</span></h3>
+        <button onclick="addToCart('Custom Pizza', parseInt(document.getElementById('order-total').innerText))">Add to Cart</button>
+    </div>
+</section>
+
+<!-- Cart -->
+<section id="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: PKR <span id="cart-total">0</span></h3>
+    <button onclick="checkout()">Proceed to Payment</button>
+</section>
+
+<!-- Payment -->
+<section id="payment">
+    <h2>Payment</h2>
+    <p>Total Amount: PKR <span id="pay-total">0</span></p>
+    <input type="text" placeholder="Card Number"><br><br>
+    <input type="text" placeholder="Expiry MM/YY"><br><br>
+    <input type="text" placeholder="CVV"><br><br>
+    <button>Pay PKR <span id="pay-total-btn">0</span></button>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+    <h2>About Us</h2>
+    <p>We serve authentic Italian pizza with fresh ingredients and traditional recipes. Crispy crust, rich cheese, and premium toppings!</p>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: contact@pizzahouse.com</p>
+    <p>Phone: +92 300 1234567</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div>
+        <h3>Fresh Ingredients</h3>
+        <p>Premium quality, always fresh.</p>
+    </div>
+    <div>
+        <h3>Fast Delivery</h3>
+        <p>Hot and fresh at your doorstep.</p>
+    </div>
+    <div>
+        <h3>24/7 Support</h3>
+        <p>Always here to help you.</p>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/923001234567" class="wa-float" target="_blank">
+    <img src="https://img.icons8.com/?size=80&id=BkugfgmBwtEI&format=png" alt="WhatsApp">
+</a>
+
+<!-- Scripts -->
+<script>
+// Slider
+let index=0;
+const banners=document.querySelectorAll(".banner-section .banner");
+function autoSlide(){banners.forEach(b=>b.classList.remove("active")); index=(index+1)%banners.length; banners[index].classList.add("active");}
+setInterval(autoSlide,4000);
+
+// Dark Mode
+const darkToggle = document.getElementById('dark-toggle');
+if(localStorage.getItem('dark-mode') === 'true'){document.body.classList.add('dark-mode'); darkToggle.textContent = '🌙';}
+darkToggle.onclick = () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    darkToggle.textContent = isDark ? '🌙' : '🌞';
+    localStorage.setItem('dark-mode', isDark);
+};
+
+// Order Calculation
+function calcOrder(){
+    let price=parseInt(document.getElementById('size').value);
+    let qty=parseInt(document.getElementById('qty').value);
+    document.getElementById('order-total').innerText = price*qty;
+}
+
+// Cart
+let cart=[];
+function addToCart(name,price){cart.push({name,price}); updateCart();}
+function updateCart(){
+    const items=document.getElementById('cart-items');
+    items.innerHTML="";
+    let total=0;
+    cart.forEach((item,i)=>{total+=item.price; const div=document.createElement('div'); div.innerHTML=`${item.name} - PKR ${item.price} <button onclick="removeItem(${i})">Remove</button>`; items.appendChild(div);});
+    document.getElementById('cart-total').innerText=total;
+}
+function removeItem(i){cart.splice(i,1); updateCart();}
+function checkout(){let total=cart.reduce((sum,item)=>sum+item.price,0); document.getElementById('pay-total').innerText=total; document.getElementById('pay-total-btn').innerText=total; window.location.href="#payment";}
+</script>
+
+</body>
+</html>
